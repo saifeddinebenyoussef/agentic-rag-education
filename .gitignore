@@ -1,0 +1,25 @@
+# Secrets : ne jamais versionner
+.env
+.env.*
+!.env.example
+
+# Environnement virtuel
+.venv/
+venv/
+
+# Base vectorielle générée par ingest.py (reconstruite localement)
+chroma_db/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

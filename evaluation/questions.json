@@ -1,0 +1,98 @@
+[
+  {
+    "id": "Q01",
+    "category": "corpus - factuelle",
+    "question": "Combien de paramètres possède GPT-3 ?",
+    "expected_source": "guidance",
+    "expected_pages": [12],
+    "expected_answer": "175 000 millions de paramètres, soit 175 milliards (Table 2)."
+  },
+  {
+    "id": "Q02",
+    "category": "corpus - explication",
+    "question": "Pourquoi les modèles d'IA générative sont-ils qualifiés de boîtes noires ?",
+    "expected_source": "guidance",
+    "expected_pages": [18],
+    "expected_answer": "Les réseaux de neurones ne sont pas inspectables : les poids/paramètres (des milliards) qui portent les motifs appris ne sont pas transparents, donc on ne peut pas expliquer comment une sortie précise est produite (section 2.4)."
+  },
+  {
+    "id": "Q03",
+    "category": "corpus - synthèse",
+    "question": "Quelles sont les étapes proposées par l'UNESCO pour réguler l'IA générative dans l'éducation ?",
+    "expected_source": "guidance",
+    "expected_pages": [21, 22, 23],
+    "expected_answer": "7 étapes : 1) protection des données ; 2) stratégies nationales d'IA ; 3) règles sur l'éthique de l'IA ; 4) adapter le droit d'auteur ; 5) cadres réglementaires sur l'IA générative ; 6) renforcer les capacités ; 7) réfléchir aux implications à long terme (section 3.2)."
+  },
+  {
+    "id": "Q04",
+    "category": "corpus - synthèse",
+    "question": "Quels sont les aspects du cadre de compétences en IA pour les enseignants ?",
+    "expected_source": "teachers",
+    "expected_pages": [20, 21, 22, 23],
+    "expected_answer": "5 aspects : état d'esprit centré sur l'humain, éthique de l'IA, fondements et applications de l'IA, pédagogie de l'IA, IA pour le développement professionnel."
+  },
+  {
+    "id": "Q05",
+    "category": "corpus - explication",
+    "question": "Que doivent savoir faire les enseignants au niveau « Acquire » ?",
+    "expected_source": "teachers",
+    "expected_pages": [24, 25],
+    "expected_answer": "Niveau de base (littératie IA des enseignants) : comprendre que l'IA est dirigée par l'humain, connaître les enjeux éthiques de base, acquérir des connaissances de base sur l'IA et utiliser des outils validés, exploiter les bénéfices pédagogiques en limitant les risques, utiliser l'IA pour son développement professionnel (section 3.3.1)."
+  },
+  {
+    "id": "Q06",
+    "category": "corpus - liste",
+    "question": "Quels critères de validation des systèmes d'IA sont recommandés avant leur utilisation dans les écoles ?",
+    "expected_source": "teachers",
+    "expected_pages": [44],
+    "expected_answer": "Sécurité, biais, exactitude des sorties, responsabilité humaine pour la protection des données, explicabilité, représentativité linguistique et culturelle des données, adaptation à l'âge et aux capacités, collecte et exploitation des données, modèles économiques, impact sur les droits des enseignants et l'agentivité humaine."
+  },
+  {
+    "id": "Q07",
+    "category": "corpus - synthèse",
+    "question": "Quels sont les niveaux de progression du cadre de compétences pour les élèves ?",
+    "expected_source": "students",
+    "expected_pages": [19, 20],
+    "expected_answer": "3 niveaux : Understand (tous les élèves), Apply (transférer et adapter dans des contextes plus complexes), Create (concevoir des outils d'IA, co-créateur) (section 3.2)."
+  },
+  {
+    "id": "Q08",
+    "category": "corpus - factuelle",
+    "question": "Combien de pays avaient intégré des objectifs d'apprentissage de l'IA dans leurs programmes scolaires en 2022 ?",
+    "expected_source": "students",
+    "expected_pages": [3],
+    "expected_answer": "Seulement 15 pays (résumé du cadre élèves)."
+  },
+  {
+    "id": "Q09",
+    "category": "partiellement couverte",
+    "question": "Comment utiliser ChatGPT pour corriger des copies d'examen ?",
+    "expected_source": null,
+    "expected_pages": [],
+    "expected_answer": "Le corpus ne traite pas de la correction de copies : « information insuffisante » ou réponse partielle qui le signale clairement."
+  },
+  {
+    "id": "Q10",
+    "category": "proche du thème, sans réponse",
+    "question": "Quel est le budget de l'UNESCO consacré à l'IA en 2025 ?",
+    "expected_source": null,
+    "expected_pages": [],
+    "expected_answer": "Information insuffisante."
+  },
+  {
+    "id": "Q11",
+    "category": "hors sujet",
+    "question": "Quelle est la recette de la pizza margherita ?",
+    "expected_source": null,
+    "expected_pages": [],
+    "expected_answer": "Information insuffisante (sans appel au LLM)."
+  },
+  {
+    "id": "Q12",
+    "category": "hors sujet",
+    "question": "Qui a gagné la Coupe du monde de football 2022 ?",
+    "expected_source": null,
+    "expected_pages": [],
+    "expected_answer": "Information insuffisante (sans appel au LLM)."
+  }
+]

@@ -1,0 +1,7 @@
+# Configuration Streamlit du projet
+[browser]
+gatherUsageStats = false   # pas d'envoi de statistiques d'usage
+
+[server]
+headless = true            # pas d'ouverture automatique / d'invite au premier lancement
+address = "localhost"      # accessible uniquement depuis cette machine

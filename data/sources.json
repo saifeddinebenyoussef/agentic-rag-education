@@ -1,0 +1,44 @@
+{
+  "unesco_genai_guidance_extrait.pdf": {
+    "short_id": "guidance",
+    "title": "Guidance for generative AI in education and research",
+    "organization": "UNESCO",
+    "year": 2023,
+    "doi": "10.54675/EWZM9535",
+    "url": "https://doi.org/10.54675/EWZM9535",
+    "license": "CC-BY-SA 3.0 IGO",
+    "page_mapping_note": "extract_* = page de l'extrait (1..n) ; original_start = page du PDF original (position de la page dans le fichier PDF original, et non le numéro imprimé sur la page)",
+    "page_mapping": [
+      {"extract_start": 1, "extract_end": 14, "original_start": 10}
+    ]
+  },
+  "unesco_ai_competency_students_extrait.pdf": {
+    "short_id": "students",
+    "title": "AI competency framework for students",
+    "organization": "UNESCO",
+    "year": 2024,
+    "doi": "10.54675/JKJB9835",
+    "url": "https://doi.org/10.54675/JKJB9835",
+    "license": "CC-BY-SA 3.0 IGO",
+    "page_mapping_note": "extract_* = page de l'extrait (1..n) ; original_start = page du PDF original (position de la page dans le fichier PDF original, et non le numéro imprimé sur la page)",
+    "page_mapping": [
+      {"extract_start": 1, "extract_end": 1, "original_start": 3},
+      {"extract_start": 2, "extract_end": 11, "original_start": 17}
+    ]
+  },
+  "unesco_ai_competency_teachers_extrait.pdf": {
+    "short_id": "teachers",
+    "title": "AI competency framework for teachers",
+    "organization": "UNESCO",
+    "year": 2024,
+    "doi": "10.54675/ZJTE2084",
+    "url": "https://doi.org/10.54675/ZJTE2084",
+    "license": "CC-BY-SA 3.0 IGO",
+    "page_mapping_note": "extract_* = page de l'extrait (1..n) ; original_start = page du PDF original (position de la page dans le fichier PDF original, et non le numéro imprimé sur la page)",
+    "page_mapping": [
+      {"extract_start": 1, "extract_end": 1, "original_start": 3},
+      {"extract_start": 2, "extract_end": 8, "original_start": 20},
+      {"extract_start": 9, "extract_end": 11, "original_start": 43}
+    ]
+  }
+}

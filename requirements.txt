@@ -1,0 +1,11 @@
+# Python 3.11.9 - versions exactes pour la reproductibilité
+# Liste complète des dépendances transitives : requirements-lock.txt
+
+streamlit==1.68.0                 # interface
+pymupdf==2.2                      # parsing PDF
+langchain-text-splitters==1.2.0   # chunking
+sentence-transformers==6.3.0      # embeddings
+torch==2.15.0                     # moteur de sentence-transformers
+chromadb==1.5.9                   # vector store
+groq==1.7.0                       # LLM (API Groq)
+python-dotenv==1.2.4              # lecture de la clé API depuis .env
