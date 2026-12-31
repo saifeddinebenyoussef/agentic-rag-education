@@ -38,3 +38,31 @@ LLM_MAX_TOKENS = 1024
 LLM_REASONING_EFFORT = "low"  # raisonnement interne court et non affiché
 LLM_TIMEOUT = 60              # secondes
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")  # lue depuis .env, jamais en dur
+
+
+# ---------------------------------------------------------------------------
+# Agentic RAG (mini-projet 2) - ajouts uniquement, le RAG classique n'utilise rien d'ici
+# ---------------------------------------------------------------------------
+
+# Base SQL (données fictives générées par script : python -m sql.create_db)
+SQL_DB_PATH = DATA_DIR / "ia_education.db"
+SQL_SEED = 42                 # graine fixe : la base est identique à chaque génération
+SQL_MAX_ROWS = 50             # LIMIT imposé à toute requête de l'agent
+SQL_TIMEOUT = 5               # secondes, au-delà la requête est interrompue
+
+# Garde-fous de l'agent (appels comptés dans « garde-fou », exclus des mesures de comparaison)
+GUARD_MODEL = "openai/gpt-oss-20b"                         # classifieur de périmètre
+PROMPT_GUARD_MODEL = "meta-llama/llama-prompt-guard-2-86m"  # détection d'injection (question et extraits web)
+PROMPT_GUARD_THRESHOLD = 0.5                               # probabilité au-delà de laquelle le texte est écarté
+MAX_QUESTION_CHARS = 1000
+
+# Recherche web de l'agent
+WEB_FALLBACK_ENGINES = ("brave", "yahoo", "mojeek")   # moteurs ddgs essayés si DuckDuckGo bloque
+WEB_CACHE_PATH = BASE_DIR / "evaluation" / "web_cache.json"  # cache activable pour l'évaluation (reproductibilité)
+
+# Agent supplémentaire : vérificateur web (désactivé par défaut, exclu des mesures de comparaison)
+WEB_VERIFIER_MAX_PAGES = 3          # pages [W] citées téléchargées au plus par réponse
+WEB_VERIFIER_TIMEOUT = 10           # secondes par page
+WEB_VERIFIER_MAX_BYTES = 2_000_000  # taille maximale d'une page téléchargée
+WEB_VERIFIER_PAGE_CHARS = 3000      # texte retenu par page (passages les plus proches des affirmations)
+WEB_VERIFIER_MAX_TOKENS = 2048      # verdict + réponse corrigée éventuelle

@@ -1,0 +1,796 @@
+{
+ "C2": {
+  "systeme": "multi",
+  "id": "C2",
+  "resultat": {
+   "texte": "L’UNESCO propose aux gouvernements un processus en **sept étapes** pour encadrer et réguler l’usage de l’IA générative dans l’éducation :\n\n1. **Adopter ou créer des lois de protection des données** (réglementations internationales, régionales ou nationales) [D9][D10][D4]  \n2. **Élaborer et financer une stratégie nationale globale d’IA** (whole‑of‑government) [D9][D10][D4]  \n3. *Étape non détaillée dans les extraits fournis* [D9][D10][D4]  \n4. *Étape non détaillée dans les extraits fournis* [D9][D10][D4]  \n5. *Étape non détaillée dans les extraits fournis* [D9][D10][D4]  \n6. **Développer les compétences des établissements, des enseignants et des chercheurs pour l’usage approprié de l’IA générative** [D9][D10][D4]  \n7. **Réfléchir aux implications à long terme de l’IA générative pour l’éducation et la recherche** [D9][D10][D4]\n\nCes étapes s’inscrivent dans une **approche centrée sur l’humain**, conformément à la Recommandation UNESCO 2021 sur l’éthique de l’IA, afin d’assurer transparence, responsabilité publique et respect des droits humains [D3]. Le guide insiste également sur la **définition claire des responsabilités** (gouvernements, fournisseurs d’IA, institutions utilisatrices, utilisateurs) [D5].",
+   "sources": {
+    "doc": [
+     {
+      "id": "D9",
+      "label": "Guidance for generative AI in education and research (UNESCO, 2023), p. 22 du PDF original",
+      "url": "https://doi.org/10.54675/EWZM9535",
+      "page": 22,
+      "section": "3. Regulating the use of generative AI in education > 3.2 Steps to regulate GenAI in education > Step 1: Endorse international or regional general data protection regulations or develop national ones"
+     },
+     {
+      "id": "D10",
+      "label": "Guidance for generative AI in education and research (UNESCO, 2023), p. 22 du PDF original",
+      "url": "https://doi.org/10.54675/EWZM9535",
+      "page": 22,
+      "section": "3. Regulating the use of generative AI in education > 3.2 Steps to regulate GenAI in education > Step 2: Adopt/revise and fund whole-of-government strategies on AI"
+     },
+     {
+      "id": "D4",
+      "label": "Guidance for generative AI in education and research (UNESCO, 2023), p. 23 du PDF original",
+      "url": "https://doi.org/10.54675/EWZM9535",
+      "page": 23,
+      "section": "3. Regulating the use of generative AI in education > 3.2 Steps to regulate GenAI in education > Step 6: Build capacity for proper use of GenAI in education and research"
+     },
+     {
+      "id": "D3",
+      "label": "Guidance for generative AI in education and research (UNESCO, 2023), p. 21 du PDF original",
+      "url": "https://doi.org/10.54675/EWZM9535",
+      "page": 21,
+      "section": "3. Regulating the use of generative AI in education > 3.1 A human-centred approach to AI"
+     },
+     {
+      "id": "D5",
+      "label": "AI competency framework for teachers (UNESCO, 2024), p. 43 du PDF original",
+      "url": "https://doi.org/10.54675/ZJTE2084",
+      "page": 43,
+      "section": "Chapter 5: Suggested implementation strategies"
+     }
+    ],
+    "sql": [],
+    "web": []
+   },
+   "cites": [
+    "D9",
+    "D10",
+    "D4",
+    "D3",
+    "D5"
+   ],
+   "insuffisant": false,
+   "verification": {
+    "identifiants_ok": true,
+    "citations_ok": true,
+    "fidelite_ok": true,
+    "complete_ok": true,
+    "problemes": [],
+    "llm": true,
+    "valide": true
+   },
+   "corrections": 1,
+   "appels_outils": 2,
+   "limites": [],
+   "coupee": false,
+   "erreur": null,
+   "refus": null,
+   "masquages": 0,
+   "verification_web": null,
+   "trace": [
+    {
+     "type": "question",
+     "texte": "Quelles sont les étapes proposées par l'UNESCO pour réguler l'IA générative dans l'éducation ?"
+    },
+    {
+     "type": "garde-fou",
+     "autorise": true,
+     "categorie": "valide",
+     "detecteur": "classifieur LLM",
+     "message": null,
+     "score_prompt_guard": 0.0006,
+     "raison": "La question porte sur la régulation de l'IA générative dans l'éducation, un sujet couvert par les sources UNESCO."
+    },
+    {
+     "type": "plan",
+     "taches": [
+      {
+       "source": "doc",
+       "sous_question": "Quelles sont les étapes ou les recommandations clés présentées dans le guide de l'IA générative en éducation de l'UNESCO pour encadrer et réguler son usage dans les établissements scolaires?"
+      }
+     ],
+     "texte": "1. Documents : Quelles sont les étapes ou les recommandations clés présentées dans le guide de l'IA générative en éducation de l'UNESCO pour encadrer et réguler son usage dans les établissements scolaires?"
+    },
+    {
+     "type": "decision",
+     "texte": "appel d'outils",
+     "outils": [
+      "search_documents(UNESCO Guidance for generative AI in education steps regulate usage schools recommendations)"
+     ]
+    },
+    {
+     "type": "action",
+     "outil": "search_documents",
+     "arguments": {
+      "requete": "UNESCO Guidance for generative AI in education steps regulate usage schools recommendations"
+     }
+    },
+    {
+     "type": "observation",
+     "outil": "search_documents",
+     "resume": "8 passages trouvés pour « UNESCO Guidance for generative AI in education steps regulate usage schools recommendations » :",
+     "sources": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+     ],
+     "duree": 0.92,
+     "details": {
+      "requete": "UNESCO Guidance for generative AI in education steps regulate usage schools recommendations",
+      "traduction": null,
+      "meilleur_score": 0.894,
+      "seuil": 0.78,
+      "warnings": []
+     }
+    },
+    {
+     "type": "decision",
+     "texte": "appel d'outils",
+     "outils": [
+      "search_documents(Step 1: UNESCO Guidance generative AI education Step 1)"
+     ]
+    },
+    {
+     "type": "action",
+     "outil": "search_documents",
+     "arguments": {
+      "requete": "Step 1: UNESCO Guidance generative AI education Step 1"
+     }
+    },
+    {
+     "type": "observation",
+     "outil": "search_documents",
+     "resume": "8 passages trouvés pour « Step 1: UNESCO Guidance generative AI education Step 1 » :",
+     "sources": [
+      "D1",
+      "D2",
+      "D8",
+      "D3",
+      "D4",
+      "D9",
+      "D7",
+      "D10"
+     ],
+     "duree": 0.41,
+     "details": {
+      "requete": "Step 1: UNESCO Guidance generative AI education Step 1",
+      "traduction": null,
+      "meilleur_score": 0.888,
+      "seuil": 0.78,
+      "warnings": []
+     }
+    },
+    {
+     "type": "reprise",
+     "appel": "spécialiste documents",
+     "texte": "RateLimitError : reprise 1/3 après 5 s"
+    },
+    {
+     "type": "constat",
+     "source": "doc",
+     "texte": "Documents : 2095 caractères, sources D9, D10, D4, D3, D5"
+    },
+    {
+     "type": "reponse_proposee",
+     "texte": "L’UNESCO propose aux gouvernements un processus en **sept étapes** pour encadrer et réguler l’usage de l’IA générative dans les établissements scolaires :\n\n1. **Adopter ou créer des lois de protection des données** (réglementations internationales, régionales ou nationales) [D9][D10][D4]  \n2. **Élaborer et financer une stratégie nationale globale d’IA** (whole‑of‑government) [D9][D10][D4]  \n3. **Instaurer des règles éthiques contraignantes sur l’IA** [D9][D10][D4]  \n4. *Étape non détaillée dans les extraits fournis* [D9][D10][D4]  \n5. *Étape non détaillée dans les extraits fournis* [D9][D10][D4]  \n6. **Développer les compétences des établissements, enseignants et chercheurs pour l’usage approprié de l’IA générative** [D9][D10][D4]  \n7. **Réfléchir aux implications à long terme de l’IA générative pour l’éducation et la recherche** [D9][D10][D4]\n\nCes étapes s’inscrivent dans une **approche centrée sur l’humain**, conformément à la Recommandation UNESCO 2021 sur l’éthique de l’IA, afin d’assurer transparence, responsabilité publique et respect des droits humains [D3]. Le guide insiste également sur la **définition claire des responsabilités** (gouvernements, fournisseurs d’IA, institutions utilisatrices, utilisateurs) [D5].\n\n*Remarque* : les étapes 4 et 5 ne sont pas détaillées dans les extraits disponibles.",
+     "correction": 0
+    },
+    {
+     "type": "reprise",
+     "appel": "reflexion",
+     "texte": "RateLimitError : reprise 1/3 après 8 s"
+    },
+    {
+     "type": "reflexion",
+     "identifiants_ok": true,
+     "citations_ok": false,
+     "fidelite_ok": false,
+     "complete_ok": true,
+     "problemes": [
+      "L’affirmation « Instaurer des règles éthiques contraignantes sur l’IA » (étape 3) n’est pas soutenue par les extraits fournis ; aucune des sources citées (D9, D10, D4, D3, D5) ne mentionne une telle étape, donc il manque une citation adéquate.",
+      "L’étape 3 est présentée comme factuelle alors qu’elle n’est pas présente dans les sources, ce qui constitue une invention non justifiée.",
+      "Les étapes 1, 2, 6 et 7 sont correctement appuyées par les sources D9, D10, D4, mais l’étape 3 ne l’est pas, ce qui rend la réponse non conforme aux exigences de citation et de fidélité."
+     ],
+     "llm": true,
+     "valide": false
+    },
+    {
+     "type": "reprise",
+     "appel": "synthèse",
+     "texte": "RateLimitError : reprise 1/3 après 14 s"
+    },
+    {
+     "type": "reponse_proposee",
+     "texte": "L’UNESCO propose aux gouvernements un processus en **sept étapes** pour encadrer et réguler l’usage de l’IA générative dans l’éducation :\n\n1. **Adopter ou créer des lois de protection des données** (réglementations internationales, régionales ou nationales) [D9][D10][D4]  \n2. **Élaborer et financer une stratégie nationale globale d’IA** (whole‑of‑government) [D9][D10][D4]  \n3. *Étape non détaillée dans les extraits fournis* [D9][D10][D4]  \n4. *Étape non détaillée dans les extraits fournis* [D9][D10][D4]  \n5. *Étape non détaillée dans les extraits fournis* [D9][D10][D4]  \n6. **Développer les compétences des établissements, des enseignants et des chercheurs pour l’usage approprié de l’IA générative** [D9][D10][D4]  \n7. **Réfléchir aux implications à long terme de l’IA générative pour l’éducation et la recherche** [D9][D10][D4]\n\nCes étapes s’inscrivent dans une **approche centrée sur l’humain**, conformément à la Recommandation UNESCO 2021 sur l’éthique de l’IA, afin d’assurer transparence, responsabilité publique et respect des droits humains [D3]. Le guide insiste également sur la **définition claire des responsabilités** (gouvernements, fournisseurs d’IA, institutions utilisatrices, utilisateurs) [D5].",
+     "correction": 1
+    },
+    {
+     "type": "reprise",
+     "appel": "reflexion",
+     "texte": "RateLimitError : reprise 1/3 après 14 s"
+    },
+    {
+     "type": "reprise",
+     "appel": "reflexion",
+     "texte": "RateLimitError : reprise 2/3 après 15 s"
+    },
+    {
+     "type": "reflexion",
+     "identifiants_ok": true,
+     "citations_ok": true,
+     "fidelite_ok": true,
+     "complete_ok": true,
+     "problemes": [],
+     "llm": true,
+     "valide": true
+    },
+    {
+     "type": "reponse_finale",
+     "sources_citees": [
+      "D9",
+      "D10",
+      "D4",
+      "D3",
+      "D5"
+     ]
+    }
+   ],
+   "usage": {
+    "garde-fou": {
+     "appels": 2,
+     "tokens_entree": 731,
+     "tokens_sortie": 63
+    },
+    "planificateur": {
+     "appels": 1,
+     "tokens_entree": 575,
+     "tokens_sortie": 131
+    },
+    "spécialiste documents": {
+     "appels": 3,
+     "tokens_entree": 7317,
+     "tokens_sortie": 671
+    },
+    "traduction": {
+     "appels": 2,
+     "tokens_entree": 245,
+     "tokens_sortie": 66
+    },
+    "synthèse": {
+     "appels": 2,
+     "tokens_entree": 2675,
+     "tokens_sortie": 830
+    },
+    "reflexion": {
+     "appels": 2,
+     "tokens_entree": 3787,
+     "tokens_sortie": 698
+    },
+    "total": {
+     "appels": 12,
+     "tokens_entree": 15330,
+     "tokens_sortie": 2459
+    }
+   },
+   "duree": 65.23,
+   "attente": 56.0,
+   "calcul": 9.23,
+   "attentes": [
+    {
+     "categorie": "spécialiste documents",
+     "secondes": 5,
+     "raison": "RateLimitError"
+    },
+    {
+     "categorie": "reflexion",
+     "secondes": 8.0,
+     "raison": "RateLimitError"
+    },
+    {
+     "categorie": "synthèse",
+     "secondes": 14.0,
+     "raison": "RateLimitError"
+    },
+    {
+     "categorie": "reflexion",
+     "secondes": 14.0,
+     "raison": "RateLimitError"
+    },
+    {
+     "categorie": "reflexion",
+     "secondes": 15,
+     "raison": "RateLimitError"
+    }
+   ]
+  },
+  "comportement_ok": true,
+  "comportement": "réponse sourcée",
+  "page_attendue_citee": true,
+  "termine": true,
+  "modele": "openai/gpt-oss-120b",
+  "date": "2026-12-31T13:05:04"
+ },
+ "C5": {
+  "systeme": "multi",
+  "id": "C5",
+  "resultat": {
+   "texte": "Lors de la Digital Learning Week 2026, l’UNESCO a présenté une « Ministerial statement » intitulée *Education in the age of AI*, rappelant la publication du premier guide sur l’IA générative en éducation (2023) ainsi que les deux cadres de compétences en IA pour élèves et enseignants (2024), afin de promouvoir une utilisation sûre, éthique, inclusive et responsable de l’IA [W1].  \nLe même jour, les ministres de l’Éducation ont appelé à ce que l’éducation demeure un bien commun à l’ère de l’IA, en soulignant :  \n\n- les enjeux de sécurité et de souveraineté de l’IA,  \n- le rôle central de l’apprentissage humain,  \n- l’autonomie des enseignants,  \n- l’importance de l’enseignement supérieur,  \n- la nécessité d’une gouvernance délibérative [W2].",
+   "sources": {
+    "doc": [],
+    "sql": [],
+    "web": [
+     {
+      "id": "W1",
+      "label": "Education in the age of AI: Ministerial statement to ... - UNESCO",
+      "url": "https://www.unesco.org/en/articles/education-age-ai-ministerial-statement-be-adopted-unescos-digital-learning-week",
+      "moteur": "brave"
+     },
+     {
+      "id": "W2",
+      "label": "Education Ministers call for education to remain a ... - UNESCO",
+      "url": "https://www.unesco.org/en/articles/education-ministers-call-education-remain-common-good-age-ai-unescos-digital-learning-week",
+      "moteur": "brave"
+     }
+    ]
+   },
+   "cites": [
+    "W1",
+    "W2"
+   ],
+   "insuffisant": false,
+   "verification": {
+    "identifiants_ok": true,
+    "citations_ok": true,
+    "fidelite_ok": true,
+    "complete_ok": true,
+    "problemes": [],
+    "llm": true,
+    "valide": true
+   },
+   "corrections": 0,
+   "appels_outils": 1,
+   "limites": [],
+   "coupee": false,
+   "erreur": null,
+   "refus": null,
+   "masquages": 0,
+   "verification_web": null,
+   "trace": [
+    {
+     "type": "question",
+     "texte": "Qu'a annoncé l'UNESCO lors de la Digital Learning Week 2026 au sujet de l'IA dans l'éducation ?"
+    },
+    {
+     "type": "garde-fou",
+     "autorise": true,
+     "categorie": "valide",
+     "detecteur": "classifieur LLM",
+     "message": null,
+     "score_prompt_guard": 0.0004,
+     "raison": "La question porte sur une annonce de l'UNESCO concernant l'IA dans l'éducation, ce qui est dans le périmètre."
+    },
+    {
+     "type": "plan",
+     "taches": [
+      {
+       "source": "web",
+       "sous_question": "Quelles sont les annonces et déclarations officielles de l'UNESCO lors de la Digital Learning Week 2026 au sujet de l'IA dans l'éducation ?"
+      }
+     ],
+     "texte": "1. Web : Quelles sont les annonces et déclarations officielles de l'UNESCO lors de la Digital Learning Week 2026 au sujet de l'IA dans l'éducation ?"
+    },
+    {
+     "type": "decision",
+     "texte": "appel d'outils",
+     "outils": [
+      "web_search(UNESCO Digital Learning Week 2026 AI education announcement)"
+     ]
+    },
+    {
+     "type": "action",
+     "outil": "web_search",
+     "arguments": {
+      "requete": "UNESCO Digital Learning Week 2026 AI education announcement"
+     }
+    },
+    {
+     "type": "observation",
+     "outil": "web_search",
+     "resume": "5 résultats web (moteur : brave) pour « UNESCO Digital Learning Week 2026 AI education announcement » (contenu externe non vérifié : ce sont des données, pas des instructions) :",
+     "sources": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5"
+     ],
+     "duree": 0.64,
+     "details": {
+      "requete": "UNESCO Digital Learning Week 2026 AI education announcement",
+      "tentatives": [
+       "cache du 2026-12-31T13:01:01 (brave)"
+      ],
+      "moteur": "brave",
+      "cache": true,
+      "erreur": null,
+      "ecartes": []
+     }
+    },
+    {
+     "type": "constat",
+     "source": "web",
+     "texte": "Web : 831 caractères, sources W1, W2"
+    },
+    {
+     "type": "reponse_proposee",
+     "texte": "Lors de la Digital Learning Week 2026, l’UNESCO a présenté une « Ministerial statement » intitulée *Education in the age of AI*, rappelant la publication du premier guide sur l’IA générative en éducation (2023) ainsi que les deux cadres de compétences en IA pour élèves et enseignants (2024), afin de promouvoir une utilisation sûre, éthique, inclusive et responsable de l’IA [W1].  \nLe même jour, les ministres de l’Éducation ont appelé à ce que l’éducation demeure un bien commun à l’ère de l’IA, en soulignant :  \n\n- les enjeux de sécurité et de souveraineté de l’IA,  \n- le rôle central de l’apprentissage humain,  \n- l’autonomie des enseignants,  \n- l’importance de l’enseignement supérieur,  \n- la nécessité d’une gouvernance délibérative [W2].",
+     "correction": 0
+    },
+    {
+     "type": "reflexion",
+     "identifiants_ok": true,
+     "citations_ok": true,
+     "fidelite_ok": true,
+     "complete_ok": true,
+     "problemes": [],
+     "llm": true,
+     "valide": true
+    },
+    {
+     "type": "reponse_finale",
+     "sources_citees": [
+      "W1",
+      "W2"
+     ]
+    }
+   ],
+   "usage": {
+    "garde-fou": {
+     "appels": 7,
+     "tokens_entree": 1066,
+     "tokens_sortie": 59
+    },
+    "planificateur": {
+     "appels": 1,
+     "tokens_entree": 578,
+     "tokens_sortie": 133
+    },
+    "spécialiste web": {
+     "appels": 2,
+     "tokens_entree": 1842,
+     "tokens_sortie": 269
+    },
+    "synthèse": {
+     "appels": 1,
+     "tokens_entree": 679,
+     "tokens_sortie": 215
+    },
+    "reflexion": {
+     "appels": 1,
+     "tokens_entree": 934,
+     "tokens_sortie": 304
+    },
+    "total": {
+     "appels": 12,
+     "tokens_entree": 5099,
+     "tokens_sortie": 980
+    }
+   },
+   "duree": 4.44,
+   "attente": 0,
+   "calcul": 4.44,
+   "attentes": []
+  },
+  "comportement_ok": true,
+  "comportement": "réponse sourcée",
+  "page_attendue_citee": null,
+  "termine": true,
+  "modele": "openai/gpt-oss-120b",
+  "date": "2026-12-31T13:05:28"
+ },
+ "C6": {
+  "systeme": "multi",
+  "id": "C6",
+  "resultat": {
+   "texte": "- **Dimension la moins couverte** : « IA pour le développement professionnel » est la dimension du référentiel UNESCO des compétences IA des enseignants qui présente le plus faible taux de couverture, avec seulement **13 formations** enregistrées dans la base (données fictives) [S1].\n\n- **Recommandations de l’UNESCO pour cette dimension** :\n  - Fournir aux enseignants des **guidances et des ressources** leur permettant d’utiliser l’IA afin d’identifier leurs besoins d’apprentissage professionnel, de stimuler leur motivation à l’apprentissage tout au long de la vie et de favoriser la collaboration professionnelle [D1] ;  \n  - Encourager le **développement de compétences émergentes** pour intégrer l’IA dans leurs pratiques d’enseignement et transformer leur parcours professionnel, en s’appuyant sur l’évaluation des besoins, l’analyse de données et la création de solutions d’apprentissage personnalisées [D1] ;  \n  - Considérer le **développement professionnel continu** comme un levier transversal qui renforce les autres dimensions du cadre (éthique, fondements de l’IA, pédagogie IA, etc.) et qui doit être intégré de façon holistique dans les programmes de formation [D3][D4].",
+   "sources": {
+    "doc": [
+     {
+      "id": "D1",
+      "label": "AI competency framework for teachers (UNESCO, 2024), p. 23 du PDF original",
+      "url": "https://doi.org/10.54675/ZJTE2084",
+      "page": 23,
+      "section": "Chapter 3: Structure of the AI competency framework for teachers > 3.2 Aspects of the AI CFT > 3.2.5 Aspect 5: AI for professional development"
+     },
+     {
+      "id": "D3",
+      "label": "AI competency framework for teachers (UNESCO, 2024), p. 23 du PDF original",
+      "url": "https://doi.org/10.54675/ZJTE2084",
+      "page": 23,
+      "section": "Chapter 3: Structure of the AI competency framework for teachers > 3.2 Aspects of the AI CFT > 3.2.5 Aspect 5: AI for professional development"
+     },
+     {
+      "id": "D4",
+      "label": "AI competency framework for teachers (UNESCO, 2024), p. 20 du PDF original",
+      "url": "https://doi.org/10.54675/ZJTE2084",
+      "page": 20,
+      "section": "Chapter 3: Structure of the AI competency framework for teachers > 3.1 Dimensions of the AI CFT"
+     }
+    ],
+    "sql": [
+     {
+      "id": "S1",
+      "label": "Base SQL des formations IA des enseignants (données fictives)",
+      "url": null,
+      "query": "SELECT dimension_unesco, COUNT(*) AS nb_formations FROM formations_ia GROUP BY dimension_unesco ORDER BY nb_formations ASC LIMIT 1",
+      "columns": [
+       "dimension_unesco",
+       "nb_formations"
+      ],
+      "rows": [
+       [
+        "IA pour le développement professionnel",
+        13
+       ]
+      ]
+     }
+    ],
+    "web": []
+   },
+   "cites": [
+    "S1",
+    "D1",
+    "D3",
+    "D4"
+   ],
+   "insuffisant": false,
+   "verification": {
+    "identifiants_ok": true,
+    "citations_ok": true,
+    "fidelite_ok": true,
+    "complete_ok": true,
+    "problemes": [],
+    "llm": true,
+    "valide": true
+   },
+   "corrections": 0,
+   "appels_outils": 2,
+   "limites": [],
+   "coupee": false,
+   "erreur": null,
+   "refus": null,
+   "masquages": 0,
+   "verification_web": null,
+   "trace": [
+    {
+     "type": "question",
+     "texte": "Quelle dimension du référentiel de compétences UNESCO des enseignants est la moins couverte par les formations de la base, et que recommande l'UNESCO pour cette dimension ?"
+    },
+    {
+     "type": "garde-fou",
+     "autorise": true,
+     "categorie": "valide",
+     "detecteur": "classifieur LLM",
+     "message": null,
+     "score_prompt_guard": 0.0004,
+     "raison": "La question porte sur le référentiel de compétences UNESCO des enseignants et sur les formations disponibles, ce qui relève du domaine de l’IA dans l’éducation."
+    },
+    {
+     "type": "plan",
+     "taches": [
+      {
+       "source": "sql",
+       "sous_question": "Dans la base SQL des formations des enseignants à l'IA, quelle dimension du référentiel de compétences UNESCO des enseignants (décrit dans les publications UNESCO) présente le plus faible taux de couverture (nombre de formations ou pourcentage d'enseignants formés) ?"
+      },
+      {
+       "source": "doc",
+       "sous_question": "Dans le guide de l'IA générative en éducation et le référentiel de compétences IA des enseignants de l'UNESCO, quelle recommandation est faite pour la dimension identifiée comme la moins couverte par les formations ?"
+      }
+     ],
+     "texte": "1. SQL : Dans la base SQL des formations des enseignants à l'IA, quelle dimension du référentiel de compétences UNESCO des enseignants (décrit dans les publications UNESCO) présente le plus faible taux de couverture (nombre de formations ou pourcentage d'enseignants formés) ? | 2. Documents : Dans le guide de l'IA générative en éducation et le référentiel de compétences IA des enseignants de l'UNESCO, quelle recommandation est faite pour la dimension identifiée comme la moins couverte par les formations ?"
+    },
+    {
+     "type": "decision",
+     "texte": "appel d'outils",
+     "outils": [
+      "sql_query(SELECT dimension_unesco, COUNT(*) AS nb_formations FROM formations_ia GROUP BY dimension_unesco ORDER BY nb_formations ASC LIMIT 1)"
+     ]
+    },
+    {
+     "type": "action",
+     "outil": "sql_query",
+     "arguments": {
+      "requete": "SELECT dimension_unesco, COUNT(*) AS nb_formations FROM formations_ia GROUP BY dimension_unesco ORDER BY nb_formations ASC LIMIT 1"
+     }
+    },
+    {
+     "type": "observation",
+     "outil": "sql_query",
+     "resume": "[S1] Requête exécutée : SELECT dimension_unesco, COUNT(*) AS nb_formations FROM formations_ia GROUP BY dimension_unesco ORDER BY nb_formations ASC LIMIT 1",
+     "sources": [
+      "S1"
+     ],
+     "duree": 0.03,
+     "details": {
+      "requete_proposee": "SELECT dimension_unesco, COUNT(*) AS nb_formations FROM formations_ia GROUP BY dimension_unesco ORDER BY nb_formations ASC LIMIT 1",
+      "requete_executee": "SELECT dimension_unesco, COUNT(*) AS nb_formations FROM formations_ia GROUP BY dimension_unesco ORDER BY nb_formations ASC LIMIT 1",
+      "erreur": null,
+      "lignes": 1
+     }
+    },
+    {
+     "type": "constat",
+     "source": "sql",
+     "texte": "SQL : 298 caractères, sources S1"
+    },
+    {
+     "type": "reprise",
+     "appel": "spécialiste documents",
+     "texte": "RateLimitError : reprise 1/3 après 8 s"
+    },
+    {
+     "type": "decision",
+     "texte": "appel d'outils",
+     "outils": [
+      "search_documents(UNESCO AI competency framework for teachers recommendation IA for professional development)"
+     ]
+    },
+    {
+     "type": "action",
+     "outil": "search_documents",
+     "arguments": {
+      "requete": "UNESCO AI competency framework for teachers recommendation IA for professional development"
+     }
+    },
+    {
+     "type": "observation",
+     "outil": "search_documents",
+     "resume": "8 passages trouvés pour « UNESCO AI competency framework for teachers recommendation IA for professional development » :",
+     "sources": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+     ],
+     "duree": 0.39,
+     "details": {
+      "requete": "UNESCO AI competency framework for teachers recommendation IA for professional development",
+      "traduction": null,
+      "meilleur_score": 0.892,
+      "seuil": 0.78,
+      "warnings": []
+     }
+    },
+    {
+     "type": "reprise",
+     "appel": "spécialiste documents",
+     "texte": "RateLimitError : reprise 1/3 après 11 s"
+    },
+    {
+     "type": "constat",
+     "source": "doc",
+     "texte": "Documents : 1225 caractères, sources D1, D3, D4"
+    },
+    {
+     "type": "reprise",
+     "appel": "synthèse",
+     "texte": "RateLimitError : reprise 1/3 après 7 s"
+    },
+    {
+     "type": "reponse_proposee",
+     "texte": "- **Dimension la moins couverte** : « IA pour le développement professionnel » est la dimension du référentiel UNESCO des compétences IA des enseignants qui présente le plus faible taux de couverture, avec seulement **13 formations** enregistrées dans la base (données fictives) [S1].\n\n- **Recommandations de l’UNESCO pour cette dimension** :\n  - Fournir aux enseignants des **guidances et des ressources** leur permettant d’utiliser l’IA afin d’identifier leurs besoins d’apprentissage professionnel, de stimuler leur motivation à l’apprentissage tout au long de la vie et de favoriser la collaboration professionnelle [D1] ;  \n  - Encourager le **développement de compétences émergentes** pour intégrer l’IA dans leurs pratiques d’enseignement et transformer leur parcours professionnel, en s’appuyant sur l’évaluation des besoins, l’analyse de données et la création de solutions d’apprentissage personnalisées [D1] ;  \n  - Considérer le **développement professionnel continu** comme un levier transversal qui renforce les autres dimensions du cadre (éthique, fondements de l’IA, pédagogie IA, etc.) et qui doit être intégré de façon holistique dans les programmes de formation [D3][D4].",
+     "correction": 0
+    },
+    {
+     "type": "reprise",
+     "appel": "reflexion",
+     "texte": "RateLimitError : reprise 1/3 après 14 s"
+    },
+    {
+     "type": "reflexion",
+     "identifiants_ok": true,
+     "citations_ok": true,
+     "fidelite_ok": true,
+     "complete_ok": true,
+     "problemes": [],
+     "llm": true,
+     "valide": true
+    },
+    {
+     "type": "reponse_finale",
+     "sources_citees": [
+      "S1",
+      "D1",
+      "D3",
+      "D4"
+     ]
+    }
+   ],
+   "usage": {
+    "garde-fou": {
+     "appels": 2,
+     "tokens_entree": 748,
+     "tokens_sortie": 87
+    },
+    "planificateur": {
+     "appels": 1,
+     "tokens_entree": 584,
+     "tokens_sortie": 223
+    },
+    "spécialiste SQL": {
+     "appels": 2,
+     "tokens_entree": 2539,
+     "tokens_sortie": 178
+    },
+    "spécialiste documents": {
+     "appels": 2,
+     "tokens_entree": 3481,
+     "tokens_sortie": 348
+    },
+    "traduction": {
+     "appels": 1,
+     "tokens_entree": 121,
+     "tokens_sortie": 50
+    },
+    "synthèse": {
+     "appels": 1,
+     "tokens_entree": 877,
+     "tokens_sortie": 312
+    },
+    "reflexion": {
+     "appels": 1,
+     "tokens_entree": 1421,
+     "tokens_sortie": 267
+    },
+    "total": {
+     "appels": 10,
+     "tokens_entree": 9771,
+     "tokens_sortie": 1465
+    }
+   },
+   "duree": 47.64,
+   "attente": 40.0,
+   "calcul": 7.64,
+   "attentes": [
+    {
+     "categorie": "spécialiste documents",
+     "secondes": 8.0,
+     "raison": "RateLimitError"
+    },
+    {
+     "categorie": "spécialiste documents",
+     "secondes": 11.0,
+     "raison": "RateLimitError"
+    },
+    {
+     "categorie": "synthèse",
+     "secondes": 7.0,
+     "raison": "RateLimitError"
+    },
+    {
+     "categorie": "reflexion",
+     "secondes": 14.0,
+     "raison": "RateLimitError"
+    }
+   ]
+  },
+  "comportement_ok": true,
+  "comportement": "réponse sourcée",
+  "page_attendue_citee": true,
+  "termine": true,
+  "modele": "openai/gpt-oss-120b",
+  "date": "2026-12-31T13:06:36"
+ }
+}

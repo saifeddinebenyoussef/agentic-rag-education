@@ -23,3 +23,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Sorties des tests de l'agent (régénérées à chaque lancement)
+tests/test_agent_last_run.json

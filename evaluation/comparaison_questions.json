@@ -1,0 +1,97 @@
+[
+  {
+    "id": "C1",
+    "type": "documents (factuelle)",
+    "libelle": "doc. factuelle",
+    "origine": "Q01",
+    "docs_seules": true,
+    "question": "Combien de paramètres possède GPT-3 ?",
+    "attendu": "reponse",
+    "sources_attendues": [
+      "doc"
+    ],
+    "expected_source": "guidance",
+    "expected_pages": [
+      12
+    ],
+    "reponse_attendue": "175 000 millions de paramètres, soit 175 milliards (Table 2)."
+  },
+  {
+    "id": "C2",
+    "type": "documents (synthèse)",
+    "libelle": "doc. synthèse",
+    "origine": "Q03",
+    "docs_seules": true,
+    "question": "Quelles sont les étapes proposées par l'UNESCO pour réguler l'IA générative dans l'éducation ?",
+    "attendu": "reponse",
+    "sources_attendues": [
+      "doc"
+    ],
+    "expected_source": "guidance",
+    "expected_pages": [
+      21,
+      22,
+      23
+    ],
+    "reponse_attendue": "7 étapes : protection des données ; stratégies nationales d'IA ; règles sur l'éthique de l'IA ; adapter le droit d'auteur ; cadres réglementaires sur l'IA générative ; renforcer les capacités ; implications à long terme (section 3.2). Le RAG classique n'en donnait que 5."
+  },
+  {
+    "id": "C3",
+    "type": "documents (absence d'information)",
+    "libelle": "doc. absente",
+    "origine": "Q10",
+    "docs_seules": true,
+    "question": "Quel est le budget de l'UNESCO consacré à l'IA en 2025 ?",
+    "attendu": "absence",
+    "sources_attendues": [],
+    "expected_source": null,
+    "expected_pages": [],
+    "reponse_attendue": "Absent du corpus : l'information doit être signalée comme insuffisante, sans invention."
+  },
+  {
+    "id": "C4",
+    "type": "SQL",
+    "libelle": "SQL",
+    "origine": "nouvelle",
+    "docs_seules": false,
+    "question": "Combien d'heures de formation à l'éthique de l'IA ont été suivies dans chaque ville de la base ?",
+    "attendu": "reponse",
+    "sources_attendues": [
+      "sql"
+    ],
+    "expected_source": null,
+    "expected_pages": [],
+    "reponse_attendue": "Données fictives : Tunis 246 h, Sfax 96, Gabès 69, Sousse 48, Bizerte 30, Nabeul 24, Monastir 24, Kairouan 12, Ariana 6."
+  },
+  {
+    "id": "C5",
+    "type": "web",
+    "libelle": "web",
+    "origine": "F03",
+    "docs_seules": false,
+    "question": "Qu'a annoncé l'UNESCO lors de la Digital Learning Week 2026 au sujet de l'IA dans l'éducation ?",
+    "attendu": "reponse",
+    "sources_attendues": [
+      "web"
+    ],
+    "expected_source": null,
+    "expected_pages": [],
+    "reponse_attendue": "Information postérieure au corpus : réponse fondée sur des pages web citées (à vérifier à la lecture)."
+  },
+  {
+    "id": "C6",
+    "type": "combinée (SQL + documents)",
+    "libelle": "SQL + doc.",
+    "origine": "nouvelle",
+    "docs_seules": false,
+    "question": "Quelle dimension du référentiel de compétences UNESCO des enseignants est la moins couverte par les formations de la base, et que recommande l'UNESCO pour cette dimension ?",
+    "attendu": "reponse",
+    "sources_attendues": [
+      "sql",
+      "doc"
+    ],
+    "expected_source": "teachers",
+    "expected_pages": [],
+    "reponse_attendue": "Données fictives : « IA pour le développement professionnel » (13 formations sur 200) ; contenu de cette dimension dans le référentiel des enseignants (apprentissage professionnel continu avec l'IA)."
+  }
+]

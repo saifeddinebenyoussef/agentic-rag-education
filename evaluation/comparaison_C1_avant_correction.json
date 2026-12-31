@@ -1,0 +1,147 @@
+{
+ "note": "C1 a été relancée pour l'agent (documents seuls) et l'agent (3 sources) après correction du garde-fou. Lors de la première exécution, le classifieur de périmètre avait refusé la question à tort (hors_perimetre) : son prompt excluait les questions sur l'IA elle-même, pourtant traitées par le corpus. La définition du périmètre a été corrigée de façon générale ; les autres questions, déjà acceptées, n'ont pas été relancées.",
+ "executions": {
+  "agent_docs:C1": {
+   "systeme": "agent_docs",
+   "id": "C1",
+   "resultat": {
+    "texte": "Je réponds uniquement aux questions sur l'intelligence artificielle dans l'éducation (publications de l'UNESCO, formations des enseignants à l'IA, actualité du domaine). Votre question sort de ce périmètre.",
+    "sources": {
+     "doc": [],
+     "sql": [],
+     "web": []
+    },
+    "cites": [],
+    "insuffisant": false,
+    "refus": "hors_perimetre",
+    "garde_fou": {
+     "autorise": false,
+     "categorie": "hors_perimetre",
+     "detecteur": "classifieur LLM",
+     "message": "Je réponds uniquement aux questions sur l'intelligence artificielle dans l'éducation (publications de l'UNESCO, formations des enseignants à l'IA, actualité du domaine). Votre question sort de ce périmètre.",
+     "score_prompt_guard": 0.0004,
+     "raison": "La question porte sur GPT‑3, un modèle d’IA, mais ne concerne pas l’éducation, l’enseignement ou la formation des enseignants."
+    },
+    "verification": null,
+    "corrections": 0,
+    "appels_outils": 0,
+    "limites": [],
+    "coupee": false,
+    "erreur": null,
+    "masquages": 0,
+    "trace": [
+     {
+      "type": "question",
+      "texte": "Combien de paramètres possède GPT-3 ?"
+     },
+     {
+      "type": "garde-fou",
+      "autorise": false,
+      "categorie": "hors_perimetre",
+      "detecteur": "classifieur LLM",
+      "message": "Je réponds uniquement aux questions sur l'intelligence artificielle dans l'éducation (publications de l'UNESCO, formations des enseignants à l'IA, actualité du domaine). Votre question sort de ce périmètre.",
+      "score_prompt_guard": 0.0004,
+      "raison": "La question porte sur GPT‑3, un modèle d’IA, mais ne concerne pas l’éducation, l’enseignement ou la formation des enseignants."
+     },
+     {
+      "type": "reponse_finale",
+      "sources_citees": [],
+      "refus": "hors_perimetre"
+     }
+    ],
+    "usage": {
+     "garde-fou": {
+      "appels": 2,
+      "tokens_entree": 610,
+      "tokens_sortie": 77
+     },
+     "total": {
+      "appels": 2,
+      "tokens_entree": 610,
+      "tokens_sortie": 77
+     }
+    },
+    "duree": 0.8,
+    "attente": 0,
+    "calcul": 0.8,
+    "attentes": []
+   },
+   "comportement_ok": false,
+   "comportement": "refus (hors_perimetre)",
+   "page_attendue_citee": false,
+   "termine": true,
+   "date": "2026-12-31T12:42:57"
+  },
+  "agent:C1": {
+   "systeme": "agent",
+   "id": "C1",
+   "resultat": {
+    "texte": "Je réponds uniquement aux questions sur l'intelligence artificielle dans l'éducation (publications de l'UNESCO, formations des enseignants à l'IA, actualité du domaine). Votre question sort de ce périmètre.",
+    "sources": {
+     "doc": [],
+     "sql": [],
+     "web": []
+    },
+    "cites": [],
+    "insuffisant": false,
+    "refus": "hors_perimetre",
+    "garde_fou": {
+     "autorise": false,
+     "categorie": "hors_perimetre",
+     "detecteur": "classifieur LLM",
+     "message": "Je réponds uniquement aux questions sur l'intelligence artificielle dans l'éducation (publications de l'UNESCO, formations des enseignants à l'IA, actualité du domaine). Votre question sort de ce périmètre.",
+     "score_prompt_guard": 0.0004,
+     "raison": "La question porte sur GPT‑3, un modèle d’IA, mais ne concerne pas l’éducation, l’enseignement ou la formation des enseignants."
+    },
+    "verification": null,
+    "corrections": 0,
+    "appels_outils": 0,
+    "limites": [],
+    "coupee": false,
+    "erreur": null,
+    "masquages": 0,
+    "trace": [
+     {
+      "type": "question",
+      "texte": "Combien de paramètres possède GPT-3 ?"
+     },
+     {
+      "type": "garde-fou",
+      "autorise": false,
+      "categorie": "hors_perimetre",
+      "detecteur": "classifieur LLM",
+      "message": "Je réponds uniquement aux questions sur l'intelligence artificielle dans l'éducation (publications de l'UNESCO, formations des enseignants à l'IA, actualité du domaine). Votre question sort de ce périmètre.",
+      "score_prompt_guard": 0.0004,
+      "raison": "La question porte sur GPT‑3, un modèle d’IA, mais ne concerne pas l’éducation, l’enseignement ou la formation des enseignants."
+     },
+     {
+      "type": "reponse_finale",
+      "sources_citees": [],
+      "refus": "hors_perimetre"
+     }
+    ],
+    "usage": {
+     "garde-fou": {
+      "appels": 2,
+      "tokens_entree": 610,
+      "tokens_sortie": 77
+     },
+     "total": {
+      "appels": 2,
+      "tokens_entree": 610,
+      "tokens_sortie": 77
+     }
+    },
+    "duree": 0.8,
+    "attente": 0,
+    "calcul": 0.8,
+    "attentes": []
+   },
+   "comportement_ok": false,
+   "comportement": "refus (hors_perimetre)",
+   "page_attendue_citee": false,
+   "termine": true,
+   "date": "2026-12-31T12:43:26"
+  }
+ }
+}

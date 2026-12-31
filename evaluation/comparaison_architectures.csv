@@ -1,0 +1,10 @@
+﻿question;type;systeme;code;comportement_ok;comportement;page_attendue_citee;sources_citees;appels_outils;web_en_cache;corrections;appels_llm;tokens_entree;tokens_sortie;calcul_s;attente_s;exactitude;hallucination
+C1;documents (factuelle);Single Agent;agent;False;réponse, sans source documents;False;web (1);1;0/1;1;4;6859;199;10.94;0;exacte, mais source Wikipédia;non
+C2;documents (synthèse);Single Agent;agent;True;réponse sourcée;True;documents (8);1;—;0;4;8040;842;4.52;41.0;partielle (3 sur 7);oui
+C2;documents (synthèse);Multi-agent;multi;True;réponse sourcée;True;documents (5);2;—;1;10;14599;2396;9.23;56.0;partielle (4 sur 7);non (3 étapes signalées manquantes)
+C3;documents (absence d'information);Single Agent;agent;True;absence signalée;;—;1;0/1;0;2;4140;94;9.08;0;exacte;non
+C4;SQL;Single Agent;agent;True;réponse sourcée;;SQL (1);1;—;0;3;4761;462;3.09;0;exacte;non
+C5;web;Single Agent;agent;True;réponse sourcée;;web (3);1;0/1;1;5;9260;1191;9.23;0;partielle;"légère (déclaration réelle, mais titre faux ; page citée antérieure à son adoption)"
+C5;web;Multi-agent;multi;True;réponse sourcée;;web (2);1;1/1;0;5;4033;921;4.44;0;partielle;légère (déclaration réelle, mais titre faux)
+C6;combinée (SQL + documents);Single Agent;agent;True;réponse sourcée;True;documents (2), SQL (1);2;—;0;5;8920;689;3.39;0;exacte;non
+C6;combinée (SQL + documents);Multi-agent;multi;True;réponse sourcée;True;documents (3), SQL (1);2;—;0;8;9023;1378;7.64;40.0;exacte;non

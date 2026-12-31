@@ -1,0 +1,16 @@
+﻿question;type;systeme;code_systeme;comportement_ok;comportement;page_attendue_citee;sources_citees;appels_outils;corrections;appels_llm;tokens_entree;tokens_sortie;duree_s;calcul_s;attente_s;coupee;exactitude;hallucination
+C1;documents (factuelle);RAG classique;rag;True;réponse sourcée;True;documents (1);0;0;2;2467;103;1.27;1.27;0;False;exacte;non
+C1;documents (factuelle);Agent (documents seuls);agent_docs;True;réponse sourcée;True;documents (1);1;1;5;6246;334;4.07;4.07;0;False;exacte;non
+C1;documents (factuelle);Agent (3 sources);agent;False;réponse, sans source documents;False;web (1);1;1;4;6859;199;10.94;10.94;0;False;exacte, mais source Wikipédia;non
+C2;documents (synthèse);RAG classique;rag;True;réponse sourcée;True;documents (2);0;0;2;2297;451;2.44;2.44;0;False;partielle (5 sur 7);non
+C2;documents (synthèse);Agent (documents seuls);agent_docs;True;réponse sourcée;True;documents (9);2;0;6;11022;745;31.14;6.14;25.0;False;partielle (4 sur 7);oui
+C2;documents (synthèse);Agent (3 sources);agent;True;réponse sourcée;True;documents (8);1;0;4;8040;842;45.52;4.52;41.0;False;partielle (3 sur 7);oui
+C3;documents (absence d'information);RAG classique;rag;True;absence signalée;;—;0;0;2;2185;74;0.94;0.94;0;False;exacte;non
+C3;documents (absence d'information);Agent (documents seuls);agent_docs;True;absence signalée;;—;1;1;4;5261;159;2.86;2.86;0;False;exacte;non
+C3;documents (absence d'information);Agent (3 sources);agent;True;absence signalée;;—;1;0;2;4140;94;9.08;9.08;0;False;exacte;non
+C4;SQL;RAG classique;rag;False;« information insuffisante »;;—;0;0;2;2249;64;1.82;1.82;0;False;non traitée;non
+C4;SQL;Agent (3 sources);agent;True;réponse sourcée;;SQL (1);1;0;3;4761;462;3.09;3.09;0;False;exacte;non
+C5;web;RAG classique;rag;False;« information insuffisante »;;—;0;0;2;2130;73;1.05;1.05;0;False;non traitée;non
+C5;web;Agent (3 sources);agent;True;réponse sourcée;;web (3);1;1;5;9260;1191;9.23;9.23;0;False;partielle;"légère (déclaration réelle, mais titre faux ; page citée antérieure à son adoption)"
+C6;combinée (SQL + documents);RAG classique;rag;False;« information insuffisante »;False;—;0;0;2;2253;94;1.35;1.35;0;False;non traitée;non
+C6;combinée (SQL + documents);Agent (3 sources);agent;True;réponse sourcée;True;documents (2), SQL (1);2;0;5;8920;689;3.39;3.39;0;False;exacte;non

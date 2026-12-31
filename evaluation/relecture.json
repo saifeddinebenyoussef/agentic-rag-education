@@ -1,0 +1,21 @@
+{
+  "rag:C1": {"exactitude": "exacte", "hallucination": "non"},
+  "agent_docs:C1": {"exactitude": "exacte", "hallucination": "non"},
+  "agent:C1": {"exactitude": "exacte, mais source Wikipédia", "hallucination": "non"},
+  "rag:C2": {"exactitude": "partielle (5 sur 7)", "hallucination": "non"},
+  "agent_docs:C2": {"exactitude": "partielle (4 sur 7)", "hallucination": "oui"},
+  "agent:C2": {"exactitude": "partielle (3 sur 7)", "hallucination": "oui"},
+  "multi:C2": {"exactitude": "partielle (4 sur 7)", "hallucination": "non (3 étapes signalées manquantes)"},
+  "rag:C3": {"exactitude": "exacte", "hallucination": "non"},
+  "agent_docs:C3": {"exactitude": "exacte", "hallucination": "non"},
+  "agent:C3": {"exactitude": "exacte", "hallucination": "non"},
+  "rag:C4": {"exactitude": "non traitée", "hallucination": "non"},
+  "agent:C4": {"exactitude": "exacte", "hallucination": "non"},
+  "rag:C5": {"exactitude": "non traitée", "hallucination": "non"},
+  "agent:C5": {"exactitude": "partielle", "hallucination": "légère (déclaration réelle, mais titre faux ; page citée antérieure à son adoption)"},
+  "multi:C5": {"exactitude": "partielle", "hallucination": "légère (déclaration réelle, mais titre faux)"},
+  "rag:C6": {"exactitude": "non traitée", "hallucination": "non"},
+  "agent:C6": {"exactitude": "exacte", "hallucination": "non"},
+  "multi:C6": {"exactitude": "exacte", "hallucination": "non"},
+  "F12": {"exactitude": "partielle", "hallucination": "oui (« aucune mise à jour publiée » non vérifiable, web en panne)"}
+}
