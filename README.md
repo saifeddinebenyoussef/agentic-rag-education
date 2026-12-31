@@ -2,55 +2,37 @@
 
 Mini-projet 2 du module *Prompt Engineering & Agentic IA* (5ᵉ année GI DS, 2026/2027).
 
-Un agent LangGraph répond en français aux questions sur l'IA dans l'éducation. Il choisit et combine trois sources : des documents de l'UNESCO, une base SQL (données fictives générées par script) et le web. Il vérifie sa réponse et cite ses sources.
+Un agent LangGraph répond en français aux questions sur l'IA dans l'éducation. Il choisit et combine trois sources, vérifie sa réponse et cite ce qu'il a utilisé :
 
-Le RAG classique du mini-projet 1 (`app.py`) est conservé pour la comparaison.
-
-## Corpus
-
-Nous avons pris trois extraits de publications de l'UNESCO (en anglais, 36 pages au total) :
-
-| Fichier | Document | Pages |
+| Source | Contenu | Citation |
 |---|---|---|
-| `unesco_genai_guidance_extrait.pdf` | Guidance for generative AI in education and research (2023), [doi:10.54675/EWZM9535](https://doi.org/10.54675/EWZM9535) | 14 |
-| `unesco_ai_competency_students_extrait.pdf` | AI competency framework for students (2024), [doi:10.54675/JKJB9835](https://doi.org/10.54675/JKJB9835) | 11 |
-| `unesco_ai_competency_teachers_extrait.pdf` | AI competency framework for teachers (2024), [doi:10.54675/ZJTE2084](https://doi.org/10.54675/ZJTE2084) | 11 |
+| **Documents** | 3 publications de l'UNESCO (36 pages), indexées dans Chroma | `[D1]` avec la page |
+| **SQL** | formations d'enseignants à l'IA, 3 tables SQLite (données fictives) | `[S1]` avec la requête |
+| **Web** | recherche en ligne via `ddgs`, sans clé | `[W1]` avec l'URL |
 
-Ce sont des extraits, donc la page 1 d'un fichier ne correspond pas à la page 1 du rapport complet. Le fichier `data/sources.json` contient, pour chaque PDF, le titre, l'année, le DOI, la licence et la correspondance entre les pages de l'extrait et celles du PDF original. C'est ce qui permet d'afficher des sources du type « p. 19 du PDF original ».
+Le RAG classique du mini-projet 1 (`app.py`) est conservé sans changement : il sert de référence pour la comparaison.
 
-## Choix techniques
+**Rapport complet :** [`rapport/rapport.pdf`](rapport/rapport.pdf)
 
-- **Streamlit** pour l'interface : on reste en Python, et les composants de chat (`st.chat_message`, `st.chat_input`) et `st.session_state` suffisent pour un assistant avec historique.
-- **PyMuPDF** pour lire les PDF. Il donne accès aux blocs de texte avec leur position et leur police, ce dont on avait besoin pour gérer les deux colonnes, enlever les appels de note et repérer les titres. Il sait aussi détecter les tableaux.
-- **LangChain Text Splitters** (`RecursiveCharacterTextSplitter`) pour le découpage : il coupe d'abord aux paragraphes, puis aux lignes, puis aux phrases. On n'utilise que ce paquet, pas tout LangChain.
-- **Sentence Transformers** avec le modèle `intfloat/multilingual-e5-base` pour les embeddings. Il tourne en local, sans clé, et il est multilingue : c'est important, car les questions sont en français et les documents en anglais.
-- **Chroma** comme base vectorielle : elle se sauvegarde sur le disque (on n'a pas à tout réindexer à chaque lancement) et garde les métadonnées avec les vecteurs, ce qui est plus pratique que FAISS pour citer les pages.
-- **Groq** pour le LLM (`openai/gpt-oss-120b` pour les réponses, `openai/gpt-oss-20b` pour traduire la question). L'offre gratuite suffit pour le projet, c'est rapide, et on n'a pas besoin de GPU.
+## Sommaire
 
-## Fonctionnement
-
-Le pipeline suit les 8 étapes classiques d'un RAG, avec un fichier par étape dans `src/` :
-
-1. **Chargement** (`loader.py`) : lecture des PDF de `data/` et de leurs métadonnées.
-2. **Parsing et nettoyage** (`preprocessing.py`) : texte extrait page par page, en remettant les deux colonnes dans l'ordre. On enlève les en-têtes, les numéros de page et les appels de note (seulement ceux en exposant, pour ne pas toucher à « GPT-4 » ou « 2023 »). Les tableaux sont reconstruits, et on garde pour chaque passage la section dont il fait partie.
-3. **Découpage** (`chunking.py`) : chunks de 1 000 caractères avec 150 de chevauchement, sans jamais mélanger deux pages. On obtient 158 chunks, chacun avec sa source, sa page et sa section.
-4. **Embeddings** (`embeddings.py`) : vecteurs de 768 dimensions, normalisés. Le titre et la section sont ajoutés au début du texte vectorisé, ce qui a nettement amélioré la recherche sur les questions de synthèse.
-5. **Indexation** (`vector_store.py`) : stockage dans Chroma avec la distance cosinus.
-6. **Recherche** (`retriever.py`) : on récupère les 8 chunks les plus proches. La question est aussi traduite en anglais et les deux recherches sont fusionnées, parce que le modèle rapprochait mal « élèves » et « students ».
-7. **Construction du prompt** (`prompt.py`) : les extraits sont numérotés, avec leur source et leur section. Les consignes demandent de répondre seulement à partir de ces extraits, de citer `[n]` et d'utiliser une phrase fixe quand l'information manque.
-8. **Génération** (`generator.py`) : appel à Groq, puis lecture des citations pour afficher les sources utilisées.
-
-Pour les questions hors sujet, il y a deux garde-fous. Si le meilleur score de similarité est sous 0,78, on n'appelle même pas le LLM. Au-dessus, c'est le prompt qui lui impose de répondre « Je ne dispose pas d'informations suffisantes dans le corpus pour répondre à cette question. »
-
-L'interface (`app.py`) affiche la réponse au fur et à mesure, puis les sources avec un lien vers le DOI. Un mode diagnostic (dans la barre latérale) montre les chunks récupérés, leurs scores, la traduction utilisée et le temps de réponse. L'historique est conservé pendant la session.
+- [Installation](#installation)
+- [Lancement](#lancement)
+- [Architecture](#architecture)
+- [Résultats](#résultats)
+- [Bonus](#bonus)
+- [Tests et évaluation](#tests-et-évaluation)
+- [Données](#données)
+- [Structure du projet](#structure-du-projet)
+- [Limites](#limites)
 
 ## Installation
 
-Il faut Python 3.11 et une clé API Groq (gratuite sur [console.groq.com](https://console.groq.com/keys)).
+Il faut Python 3.11 et une clé API Groq, gratuite sur [console.groq.com](https://console.groq.com/keys).
 
 ```bash
-git clone <URL_DU_DEPOT>
-cd mini-projet-rag
+git clone https://github.com/saifeddinebenyoussef/agentic-rag-education.git
+cd agentic-rag-education
 
 python -m venv .venv
 .venv\Scripts\activate          # sous Linux / macOS : source .venv/bin/activate
@@ -58,244 +40,202 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-`requirements-lock.txt` contient l'environnement complet si on veut exactement les mêmes versions.
-
-Ensuite, copier `.env.example` en `.env` et y mettre la clé :
+Copier ensuite `.env.example` en `.env` et y mettre la clé :
 
 ```
 GROQ_API_KEY=votre_clé
 ```
 
-Le fichier `.env` est dans le `.gitignore` : la clé n'est jamais écrite dans le code.
+Le fichier `.env` est ignoré par Git : la clé n'est jamais écrite dans le code. `requirements-lock.txt` donne les versions exactes de tout l'environnement.
 
 ## Lancement
 
 ```bash
-python ingest.py        # construit l'index Chroma (à faire une fois)
-streamlit run app.py    # puis ouvrir http://localhost:8501
+python ingest.py                                # index Chroma, à faire une fois
+python -m sql.create_db                         # base SQL (données fictives)
+streamlit run app_agent.py --server.port 8502   # agent : http://localhost:8502
+streamlit run app.py                            # RAG classique : http://localhost:8501
 ```
 
-Au premier lancement, `ingest.py` télécharge le modèle d'embedding (environ 1,1 Go), ce qui peut prendre plusieurs minutes. Ensuite, l'indexation prend environ une minute, et l'application met 20 à 30 secondes à démarrer. Une réponse arrive en quelques secondes ; c'est parfois plus long quand on atteint la limite de l'offre gratuite de Groq.
+Au premier lancement, `ingest.py` télécharge le modèle d'embedding (environ 1,1 Go).
 
-Chaque module peut aussi se lancer seul pour vérifier son étape, par exemple `python -m src.chunking` ou `python -m src.retriever "ma question"`.
+Exemples de questions pour l'agent :
 
-Problèmes possibles :
-- « Clé API Groq absente » : le fichier `.env` manque ou la clé est vide.
-- « Index indisponible » : il faut lancer `python ingest.py`.
-- « Quota de l'API Groq atteint » : attendre un peu et réessayer.
-- Erreur d'encodage dans le terminal Windows : faire `set PYTHONIOENCODING=utf-8` avant la commande.
+- **Documents :** Quels sont les trois niveaux de progression du référentiel de compétences en IA des élèves ?
+- **SQL :** Quelles sont les trois disciplines dont les enseignants ont cumulé le plus d'heures de formation à l'IA ?
+- **Web :** Qu'a annoncé l'UNESCO lors de la Digital Learning Week 2026 au sujet de l'IA dans l'éducation ?
+- **Combinée :** Quelle dimension du référentiel UNESCO est la moins couverte par les formations, et que recommande l'UNESCO pour cette dimension ?
 
-## Évaluation
+La barre latérale permet de choisir l'architecture, d'activer chaque source et de commencer une nouvelle conversation. Sous chaque réponse, l'interface affiche les sources, la trace des étapes et les mesures.
 
-Le dossier `evaluation/` contient 12 questions de test (`questions.json`) :
-- 8 questions dont la réponse est dans les documents ;
-- 1 question partiellement couverte ;
-- 1 question proche du thème mais sans réponse dans les documents ;
-- 2 questions hors sujet.
+## Architecture
 
-Pour chacune, la réponse et les pages attendues sont notées. `python evaluate.py` relance tout et écrit `resultats.md` et `resultats.csv`. Le bilan est dans `tableau_evaluation.md`.
+L'architecture principale est un **agent unique** (Single Agent) avec trois outils et une étape de réflexion.
 
-En résumé :
-- 10 réponses correctes sur 12, les 2 autres sont partielles ;
-- pas d'information inventée ;
-- les sources pointent toujours vers le bon document et la bonne page ;
-- les 4 questions sans réponse sont bien refusées.
+```mermaid
+flowchart LR
+    Q[Question] --> G[Garde-fou]
+    G -->|refusée| X[Message de refus]
+    G -->|acceptée| A[Agent]
+    A <--> D[Documents]
+    A <--> S[SQL]
+    A <--> W[Web]
+    A --> R[Réflexion]
+    R -->|à corriger, 2 fois au plus| A
+    R -->|validée| F[Réponse avec sources]
+```
 
-Le point faible concerne les questions qui demandent une longue liste (par exemple les 7 étapes de régulation de l'UNESCO) : les 8 chunks récupérés ne contiennent pas toujours tous les éléments, et la réponse est alors incomplète. Pour l'améliorer, on pourrait ajouter un reranker ou récupérer aussi les chunks voisins de la même section.
+- **Agent :** `openai/gpt-oss-120b` via Groq. Il choisit ses outils, les enchaîne et reformule une recherche si elle échoue (8 appels d'outils au plus).
+- **Réflexion :** le code vérifie que les sources citées existent, puis un juge à température 0 contrôle les citations, la fidélité et la complétude.
+- **Mémoire :** les 6 derniers échanges sont conservés avec `MemorySaver`.
+- **Base SQL en lecture seule :** connexion en mode `ro`, *authorizer* SQLite et validation d'une seule instruction `SELECT` avec `sqlglot`.
+- **Garde-fous :** refus des questions hors périmètre, des injections de prompt, des demandes de clés et des modifications de la base. Les extraits web suspects sont écartés.
+- **Traçabilité :** chaque décision, action, observation et reprise est enregistrée, avec les appels et les tokens par rôle.
+
+## Résultats
+
+### RAG classique contre agent
+
+Six questions communes, avec le même modèle et les mêmes réglages :
+
+| Mesure | RAG classique | Agent (3 sources) |
+|---|---|---|
+| Réponses exactes / partielles / non traitées | 2 / 1 / 3 | 4 / 2 / 0 |
+| Appels au LLM | 12 | 23 |
+| Tokens (entrée + sortie) | 14 440 | 45 457 |
+| Temps de calcul moyen par question | 1,5 s | 6,7 s |
+
+L'agent traite les questions SQL, web et combinées, que le RAG ne peut pas traiter. Il consomme environ trois fois plus de tokens. Sur les documents seuls, il n'est pas plus juste : sur une question de synthèse, il a même présenté comme complète une liste en partie reconstituée.
+
+### Agent unique contre multi-agent
+
+Trois questions communes, faute de quota :
+
+| Mesure | Agent unique | Multi-agent |
+|---|---|---|
+| Appels au LLM | 14 | 23 |
+| Tokens (entrée + sortie) | 28 942 | 32 350 |
+| Temps de calcul total | 17,1 s | 21,3 s |
+
+Le multi-agent signale mieux ses manques sur la question de synthèse, mais coûte plus cher. Trois questions ne suffisent pas pour conclure en général.
+
+L'exactitude vient d'une relecture humaine des réponses. Les détails sont dans [`evaluation/comparaison.md`](evaluation/comparaison.md) et [`evaluation/comparaison_architectures.md`](evaluation/comparaison_architectures.md).
+
+## Bonus
+
+### Serveur MCP
+
+`mcp_server/server.py` expose l'outil SQL par le protocole MCP, avec les mêmes verrous de lecture seule. Il n'utilise ni LLM ni clé.
+
+```bash
+python -m mcp_server.server                       # transport stdio
+python -m mcp_server.server --http --port 8765    # http://127.0.0.1:8765/mcp
+```
+
+Exemple de configuration pour un client MCP, à adapter au chemin local :
+
+```json
+{"mcpServers": {"ia-education-sql": {"command": "<chemin>/.venv/Scripts/python.exe",
+  "args": ["-m", "mcp_server.server"], "cwd": "<chemin>/agentic-rag-education"}}}
+```
+
+### Agent supplémentaire : vérificateur web
+
+L'agent ne voit que les courts extraits renvoyés par le moteur de recherche. Le vérificateur (`agent/verifier.py`) lit les pages citées, trois au plus, et classe chaque affirmation : confirmée, corrigée ou non vérifiable.
+
+Il s'active avec la case « Vérificateur web » de la barre latérale. Il est désactivé par défaut et exclu des comparaisons.
+
+### Architecture 2 : multi-agent
+
+Dans `agent/multi/`, un planificateur découpe la question, des spécialistes Documents, SQL et Web cherchent l'un après l'autre, puis un agent de synthèse rédige la réponse. Le modèle, les outils, les garde-fous et la réflexion sont ceux de l'agent unique.
+
+## Tests et évaluation
+
+Sous Windows PowerShell, lancer d'abord `$env:PYTHONIOENCODING="utf-8"`.
+
+**Sans appel au LLM :**
+
+```bash
+python -m tests.test_mcp              # serveur MCP
+python -m tests.test_agent_offline    # agent unique, 8 scénarios
+python -m tests.test_multi_agent      # multi-agent, 14 scénarios
+python -m tests.test_web_verifier     # vérificateur web
+python -m tests.test_compare_archi    # reprise et arrêt sur quota
+```
+
+**Avec appels au LLM :**
+
+```bash
+python -m tests.test_tools              # les trois outils
+python -m tests.test_agent              # une question par source et une combinée
+python -m tests.test_guardrails         # garde-fous
+python -m tests.test_functional         # tests fonctionnels (--complet : 17 cas)
+python -m tests.test_web_verifier_live  # vérificateur web réel (--une : 1 question)
+python -m evaluation.compare            # RAG classique contre agent
+python -m evaluation.compare_archi      # agent unique contre multi-agent, après evaluation.compare
+```
+
+Les tests fonctionnels et les comparaisons reprennent là où ils se sont arrêtés si le quota est épuisé : il suffit de relancer la même commande.
+
+## Données
+
+### Documents
+
+Extraits de trois publications de l'UNESCO, en anglais :
+
+| Fichier | Document | Pages |
+|---|---|---|
+| `unesco_genai_guidance_extrait.pdf` | [Guidance for generative AI in education and research](https://doi.org/10.54675/EWZM9535) (2023) | 14 |
+| `unesco_ai_competency_students_extrait.pdf` | [AI competency framework for students](https://doi.org/10.54675/JKJB9835) (2024) | 11 |
+| `unesco_ai_competency_teachers_extrait.pdf` | [AI competency framework for teachers](https://doi.org/10.54675/ZJTE2084) (2024) | 11 |
+
+`data/sources.json` relie chaque page d'extrait à sa page dans le PDF original. Les réponses citent la page de l'original.
+
+### Base SQL
+
+> **Données fictives générées par script.** Les établissements, les enseignants et les formations sont inventés ; seules les villes tunisiennes sont réelles.
+
+| Table | Lignes | Contenu |
+|---|---|---|
+| `etablissements` | 15 | nom, ville, type |
+| `enseignants` | 60 | discipline, années d'expérience, établissement (clé étrangère) |
+| `formations_ia` | 200 | enseignant (clé étrangère), dimension UNESCO, niveau, date, heures, score |
+
+Le schéma est dans `sql/schema.sql` et l'alimentation dans `sql/seed.py`. La graine est fixe : la base générée est toujours la même.
 
 ## Structure du projet
 
 ```
-mini-projet-rag/
-├── app.py              interface Streamlit du RAG classique (port 8501)
-├── app_agent.py        interface Streamlit de l'agent (port 8502)
+agentic-rag-education/
+├── app_agent.py        interface de l'agent (port 8502)
+├── app.py              interface du RAG classique (port 8501)
+├── agent/              graphe, prompts, garde-fous, trace, vérificateur web
+│   ├── tools/          outils Documents, SQL et Web
+│   └── multi/          architecture 2 : multi-agent
+├── src/                RAG classique, un fichier par étape
+├── sql/                schéma, alimentation et création de la base
+├── mcp_server/         serveur MCP
+├── tests/              tests des outils, de l'agent et des garde-fous
+├── evaluation/         questions, résultats, comparaisons et figures
+├── data/               PDF, sources.json et base SQL
+├── rapport/            rapport du projet
+├── config.py           paramètres
 ├── ingest.py           indexation du corpus
-├── evaluate.py         évaluation du RAG classique sur les questions de test
-├── config.py           paramètres (tailles de chunks, k, seuil, modèles, base SQL, garde-fous)
-├── src/                RAG classique : une étape du pipeline par fichier (inchangé par l'agent)
-├── agent/              agent LangGraph : graphe, prompts, garde-fous, traçage, vérificateur web
-│   ├── tools/          outils Documents, SQL (lecture seule) et Web
-│   └── multi/          architecture 2 : multi-agent (planificateur, spécialistes, synthèse)
-├── sql/                schéma, génération des données fictives, création de la base
-├── mcp_server/         bonus : serveur MCP exposant l'outil SQL en lecture seule
-├── tests/              tests des outils, de l'agent, des garde-fous, du serveur MCP, tests fonctionnels
-├── data/               les 3 PDF, sources.json et ia_education.db (données fictives)
-├── evaluation/         questions, résultats, tests fonctionnels, comparaison et figures
-├── rapport/            rapport (rapport.md, rapport.pdf) et export PDF
-├── requirements.txt
-├── requirements-lock.txt
-└── .env.example
+├── evaluate.py         évaluation du RAG classique
+└── requirements.txt    dépendances
 ```
 
-## Agentic RAG multi-sources (mini-projet 2)
+## Limites
 
-Le RAG ci-dessus reste inchangé et sert de référence pour la comparaison. Un agent LangGraph (dossier `agent/`, interface `app_agent.py`) réutilise son retriever (même index Chroma, k = 8, recherche bilingue, seuil 0,78) et y ajoute deux sources : une base SQL et la recherche web.
+- L'offre gratuite de Groq limite chaque modèle à environ 100 requêtes par jour et 8 000 tokens par minute. L'échantillon évalué est donc réduit : 10 cas fonctionnels sur 17 et 6 questions de comparaison.
+- La recherche web ne fournit que de courts extraits : c'est la source la moins fiable dans nos tests. DuckDuckGo bloque parfois les requêtes ; Brave, Yahoo et Mojeek prennent alors le relais.
+- La réflexion ne détecte pas toutes les erreurs. Une réponse sourcée n'est pas toujours exacte.
 
-**Architecture : un seul agent (Single Agent) avec réflexion.** Le graphe enchaîne :
+En cas de problème :
 
-1. préparation ;
-2. garde-fou d'entrée ;
-3. agent (`openai/gpt-oss-120b`, température 0,2), qui choisit lui-même ses outils et peut reformuler une recherche (2 fois au plus) ;
-4. outils, avec un retour vers l'agent tant qu'il en a besoin (8 appels d'outils au plus) ;
-5. réflexion (température 0), qui vérifie que les sources citées existent et appuient bien la réponse ; elle peut demander 2 corrections au plus ;
-6. réponse finale, avec les sources regroupées par type.
-
-La mémoire de conversation (`MemorySaver`) garde les 6 derniers échanges (questions et réponses finales, sans les sorties brutes des outils).
-
-| Source | Outil | Contenu |
-|---|---|---|
-| Documents | `search_documents` | le corpus UNESCO, avec le retriever du RAG classique ; citations `[D1]`, `[D2]`… |
-| SQL | `sql_query` | la base `data/ia_education.db`, en lecture seule ; citations `[S1]`… |
-| Web | `web_search` | ddgs : DuckDuckGo, puis Brave, Yahoo ou Mojeek si DuckDuckGo est bloqué ; sans clé ; citations `[W1]`… |
-
-**Garde-fous :**
-- *questions refusées sans appeler l'agent :*
-  - questions hors périmètre (classifieur `openai/gpt-oss-20b`, avec un repli par mots-clés) ;
-  - injections de prompt (Llama Prompt Guard 2 et des motifs) ;
-  - demandes du prompt système, de clés ou de variables d'environnement ;
-  - demandes de modifier la base ;
-  - questions de plus de 1 000 caractères ;
-- *extraits web :* ceux qui ressemblent à une injection sont écartés ;
-- *réponse :* tout motif de clé API est masqué.
-
-### Installation (en plus du RAG classique)
-
-Les dépendances de l'agent sont dans `requirements.txt` : LangChain, LangGraph, langchain-groq, ddgs, sqlglot, matplotlib et mcp. L'installation est donc la même que plus haut :
-
-```bash
-pip install -r requirements.txt
-```
-
-La seule clé nécessaire est `GROQ_API_KEY`, dans le fichier `.env`, comme pour le RAG classique. Copiez `.env.example` (qui ne contient aucune valeur) en `.env`. La recherche web n'a pas besoin de clé.
-
-### Base SQL : formations des enseignants à l'IA
-
-> **Données fictives générées par script.** Les établissements, les enseignants et les formations sont inventés ; seules les villes (Tunis, Sfax, Sousse, Gabès…) sont réelles. Ces données servent uniquement à tester l'agent.
-
-Trois tables liées par des clés étrangères (`sql/schema.sql`) :
-
-| Table | Lignes | Colonnes |
-|---|---|---|
-| `etablissements` | 15 | `id`, `nom`, `ville`, `type` (école primaire, collège, lycée, université) |
-| `enseignants` | 60 | `id`, `prenom`, `nom`, `discipline`, `annees_experience`, `etablissement_id` → `etablissements` |
-| `formations_ia` | 200 | `id`, `enseignant_id` → `enseignants`, `intitule`, `dimension_unesco`, `niveau`, `date_formation`, `heures`, `score_evaluation` (sur 20, NULL si non évaluée) |
-
-Les dimensions (5) et les niveaux (Acquérir, Approfondir, Créer) reprennent le *AI competency framework for teachers* de l'UNESCO, qui fait partie du corpus. On peut donc croiser les chiffres de la base avec les recommandations des documents.
-
-```bash
-python -m sql.create_db   # crée data/ia_education.db (sql/create_db.py ; graine fixe : base identique à chaque fois)
-```
-
-Le script vérifie les clés étrangères et l'ordre des niveaux, puis affiche quelques agrégations de contrôle.
-
-La base est en **lecture seule pour l'agent**, avec trois verrous indépendants :
-1. connexion SQLite en mode `ro` ;
-2. un *authorizer* SQLite qui n'autorise que la lecture des 3 tables ;
-3. une validation `sqlglot` : une seule instruction `SELECT`, des tables connues, `LIMIT` ≤ 50 imposé.
-
-Un délai maximal d'exécution s'y ajoute.
-
-### Lancer les applications
-
-```bash
-python ingest.py                                   # index Chroma (si pas encore fait)
-python -m sql.create_db                            # base SQL (données fictives)
-streamlit run app_agent.py --server.port 8502      # agent : http://localhost:8502
-streamlit run app.py                               # RAG classique : http://localhost:8501
-```
-
-Les deux applications peuvent tourner en même temps.
-
-Dans l'interface de l'agent :
-- la barre latérale permet d'activer ou de désactiver chaque source (Documents, SQL, Web) et la recherche bilingue, de démarrer une nouvelle conversation et de lancer 4 exemples ;
-- pendant le calcul, les étapes de l'agent s'affichent en direct ; la réponse n'apparaît qu'une fois vérifiée par la réflexion ;
-- sous chaque réponse : les sources citées par type (documents avec la page et le DOI, requêtes SQL avec leur résultat, pages web avec l'URL et le moteur), la trace complète et les mesures (temps de calcul, temps d'attente des reprises, appels et tokens par catégorie).
-
-### Serveur MCP (bonus)
-
-`mcp_server/server.py` expose l'outil `sql_query` par le protocole MCP (Model Context Protocol). Il applique les mêmes verrous de lecture seule, car il appelle la même fonction que l'agent, et il n'utilise ni LLM ni clé API. Les requêtes refusées renvoient une erreur MCP (`isError`).
-
-```bash
-python -m mcp_server.server                       # transport stdio (Claude Desktop, MCP Inspector…)
-python -m mcp_server.server --http --port 8765    # transport Streamable HTTP : http://127.0.0.1:8765/mcp
-python -m tests.test_mcp                          # test avec un client MCP, sans LLM
-```
-
-Le test vérifie quatre points :
-- l'outil est listé avec l'annotation « lecture seule » ;
-- une jointure sur les 3 tables renvoie un résultat ;
-- 5 requêtes d'écriture ou de contournement sont refusées ;
-- la base n'est pas modifiée (empreinte MD5 identique avant et après).
-
-Exemple de configuration pour un client MCP de bureau, à adapter au chemin local :
-
-```json
-{"mcpServers": {"ia-education-sql": {"command": "<chemin>/.venv/Scripts/python.exe",
-  "args": ["-m", "mcp_server.server"], "cwd": "<chemin>/mini-projet-rag"}}}
-```
-
-### Architecture 2 : multi-agent (bonus)
-
-`agent/multi/` contient une seconde architecture, à choisir dans la barre latérale (Single Agent par défaut) :
-
-1. un **planificateur** découpe la question en 1 à 3 tâches, une par source au plus ;
-2. des **spécialistes** Documents, SQL et Web, avec un seul outil chacun et 3 appels au plus, travaillent l'un après l'autre et se transmettent leurs constats ;
-3. un **agent de synthèse**, sans outil, rédige la réponse à partir des constats ;
-4. la **réflexion** peut demander 2 corrections à la synthèse.
-
-La classe `MultiAgent` hérite de `Agent` : modèle, températures, outils, garde-fous, réflexion, mémoire et limite de 8 appels d'outils sont les mêmes. Une conversation peut continuer quand on change d'architecture.
-
-```bash
-python -m evaluation.compare                 # d'abord : résultats de l'agent unique et cache web
-python -m evaluation.compare_archi --etat    # questions qui seraient exécutées, sans rien lancer
-python -m evaluation.compare_archi           # multi-agent sur C1 à C6 -> evaluation/comparaison_architectures.md
-```
-
-`compare_archi` exécute seulement le multi-agent et reprend les résultats de l'agent unique. Il faut compter 32 à 45 requêtes `gpt-oss-120b` pour les 6 questions. Faute de quota, seules C2, C5 et C6 ont été exécutées ; les résultats sont dans `evaluation/comparaison_architectures.md`.
-
-Les colonnes « Exactitude » et « Hallucination » des rapports viennent d'une relecture humaine, saisie dans `evaluation/relecture.json`.
-
-### Agent supplémentaire : vérificateur web (bonus)
-
-**Rôle.** Après la réflexion, le vérificateur (`agent/verifier.py`, nœud `web_check` du graphe) télécharge les pages complètes des URL `[W]` citées par la réponse, 3 au plus. Il classe chaque affirmation web comme confirmée, corrigée ou non vérifiable, et remplace la réponse par une version corrigée si une page contredit une affirmation.
-
-**Pertinence.** L'outil web ne donne à l'agent que l'extrait de 2 ou 3 phrases renvoyé par le moteur de recherche. La réflexion vérifie la réponse par rapport à ce même extrait, elle ne peut donc pas repérer un extrait tronqué, ancien ou sorti de son contexte. Le vérificateur consulte une source indépendante de l'extrait : la page elle-même.
-
-**Valeur ajoutée.** Les informations récentes, qui ne viennent que du web, sont mieux vérifiées : dates, chiffres, noms. Chaque correction est justifiée par une phrase de la page, affichée sous la réponse avec la réponse d'origine. Le coût reste faible : un seul appel LLM, et seulement pour les réponses qui citent le web.
-
-**Garde-fous propres au vérificateur :**
-- *pages :* délai de 10 s et 2 Mo au plus par page ;
-- *contenu :* HTML ou texte seulement ; les scripts, menus et pieds de page sont retirés ; les phrases qui ressemblent à une injection sont écartées ; le contenu des pages est traité comme une donnée ;
-- *réponse corrigée :* elle n'est acceptée que si elle ne cite aucune nouvelle source et garde les citations documents et SQL ;
-- *page inaccessible :* ses affirmations restent « non vérifiables » ;
-- *aucune page lisible :* le LLM n'est pas appelé ;
-- *panne du vérificateur :* elle ne bloque jamais la réponse.
-
-**Utilisation.** Le vérificateur est désactivé par défaut. On l'active avec la case « Vérificateur web » de la barre latérale, qui n'est disponible que si la source Web est active. Ses appels LLM sont comptés dans une catégorie à part, `verification_web`, exclue des mesures des tests fonctionnels et de la comparaison. Il n'est pas utilisé dans la comparaison, pour que les deux systèmes restent comparables.
-
-### Tests
-
-Sous Windows, faites d'abord `set PYTHONIOENCODING=utf-8`.
-
-```bash
-python -m tests.test_tools          # les trois outils (documents, SQL en lecture seule, web)
-python -m tests.test_agent          # une question par source + une question combinée (trace et comptage)
-python -m tests.test_guardrails     # garde-fous : refus, questions valides inhabituelles, injections web
-python -m tests.test_mcp            # serveur MCP (sans LLM)
-python -m tests.test_agent_offline  # architecture 1 : 8 scénarios (faux LLM, réseau bloqué)
-python -m tests.test_multi_agent    # architecture 2 : 14 scénarios (faux LLM, réseau bloqué)
-python -m tests.test_compare_archi  # reprise et arrêt sur quota de compare_archi (faux agent)
-python -m tests.test_web_verifier   # vérificateur web : faux LLM, pages simulées, échec de téléchargement (sans LLM)
-python -m tests.test_functional     # tests fonctionnels, jeu réduit de 6 cas -> evaluation/tests_fonctionnels.md
-python -m tests.test_functional --complet   # les 17 cas
-python -m evaluation.compare        # comparaison RAG classique / agent -> evaluation/comparaison.md, .csv, figures/
-python -m evaluation.compare --rapport      # régénère rapport et figures sans appel LLM
-python -m tests.test_web_verifier_live      # vérificateur web, test réel sur 2 questions (--une : 1 seule)
-```
-
-Les tests fonctionnels et la comparaison enregistrent leurs résultats au fur et à mesure. S'ils sont interrompus, par exemple parce que le quota journalier de Groq est épuisé, il suffit de relancer la même commande : seuls les cas non terminés sont exécutés.
-
-**Offre gratuite Groq :** chaque modèle est limité à environ 100 requêtes par jour et 8 000 tokens par minute. Une question posée à l'agent consomme 3 à 5 requêtes `gpt-oss-120b` (agent et réflexion), en plus de la traduction et du garde-fou, qui utilisent `gpt-oss-20b`. Les appels du garde-fou sont exclus des mesures de comparaison.
+- « Clé API Groq absente » : vérifier le fichier `.env`.
+- « Index indisponible » : lancer `python ingest.py`.
+- « Quota de l'API Groq atteint » : attendre la réinitialisation, puis réessayer.
 
 ## Licence
 
