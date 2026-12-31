@@ -1,8 +1,10 @@
-# Assistant documentaire RAG : l'IA dans l'éducation
+# Agentic RAG multi-sources : l'IA dans l'éducation
 
-Mini-projet du module *Prompt Engineering & Agentic IA* (5ᵉ année GI DS, 2026/2027).
+Mini-projet 2 du module *Prompt Engineering & Agentic IA* (5ᵉ année GI DS, 2026/2027).
 
-L'idée est simple : poser une question en français sur l'usage de l'IA à l'école et obtenir une réponse qui s'appuie uniquement sur des documents de l'UNESCO, avec la page d'où vient l'information. Si les documents ne permettent pas de répondre, l'application le dit au lieu d'inventer.
+Un agent LangGraph répond en français aux questions sur l'IA dans l'éducation. Il choisit et combine trois sources : des documents de l'UNESCO, une base SQL (données fictives générées par script) et le web. Il vérifie sa réponse et cite ses sources.
+
+Le RAG classique du mini-projet 1 (`app.py`) est conservé pour la comparaison.
 
 ## Corpus
 
